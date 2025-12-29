@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport"content="width=device-width,initial-scale=1"/>
+<title>chaudhary</title>
+<style>
+body{margin:0;font-family:Arial;background:#0b0b12;color:#fff}
+.wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;}
+.card{max-width:420px;width:100%;background:#141427;border:1pxsolid
+#2a2a4a;border-radius:18px;padding:22px;text-align:center;}
+h1{margin:008px;font-size:28px}
+p{margin:0014px;opacity:.9}
+input{width:100%;padding:12px14px;border-radius:12px;border:1pxsolid
+#3a3a66;background:#0f0f1f;color:#fff;font-size:16px;}
+button{width:100%;margin-top:10px;padding:12px;
+    border-radius:12px;background:#7c3aed;color:#fff;font-size:16px;border:none; cursor:poi
+nter;}
+.hint{margin-top:10px;font-size:13px;opacity:.8;}
+.hidden{display:none;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="card">
+<!--WELCOMESCREEN-->
+<div id="welcome">
+<h1>👋Welcome</h1>
+<p>Something special is waiting… </p>
+<p class="hint">Please wait… </p>
+</div>
+<!--PASSWORDSCREEN-->
+<div id="lock" class="hidden">
+<h1>🔒Enter Password</h1>
+<input id="pass" type="password"placeholder="Password">
+<button id="btn">Open Gift</button>
+<p class="hint" id="msg"></p>
+</div>
+</div>
+</div>
+<!--audio-->
+<audio id="okSound" src="correct.mp3"></audio>
+<audio id="noSound" src="wrong.mp3"></audio>
+<script>
+//✅CHANGETHESETWO:
+const CORRECT_PASSWORD="rajat";
+const GIFT_LINK="https://drive.google.com/file/d/19Cset-aO_p4MiO7UEDdompZ1PaE16VOD/view?usp=sharing";
+//1)Welcome->2.5sec->passwordscreen
+setTimeout(()=>{
+//<--yahaapnapassword
+//<--yahaapnaDrive/link
+document.getElementById("welcome").classList.add("hidden");
+document.getElementById("lock").classList.remove("hidden");
+},2500);
+//2)Onclick:checkpassword->playsound->openlink
+document.getElementById("btn").addEventListener("click",async()=>{
+const p=document.getElementById("pass").value.trim();
+const msg=document.getElementById("msg");
+if (p.toLowerCase()===CORRECT_PASSWORD) {
+msg.textContent="✅Unlocked!";
+try{await document.getElementById("okSound").play();}catch(e){}
+setTimeout(()=> {window.location.href=GIFT_LINK;}, 1200);
+}else{
+msg.textContent="❌Wrong password";
+try{document.getElementById("noSound").play();}catch(e){}
+}
+});
+//Enterkeysupport
+document.getElementById("pass").addEventListener("keydown",(e)=>{
+if (e.key==="Enter")document.getElementById("btn").click();
+});
+</script>
+</body>
+</html>
